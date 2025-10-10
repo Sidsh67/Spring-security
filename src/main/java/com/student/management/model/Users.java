@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class User implements UserDetails{
+public class Users implements UserDetails{
 
 	@Id
 	private long id;
