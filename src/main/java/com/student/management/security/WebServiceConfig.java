@@ -5,6 +5,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.SessionManagementConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,14 +21,20 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class WebServiceConfig {
 
+	private final PasswordEncoder passwordEncoder;
 	
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 		
-		httpSecurity.authorizeHttpRequests(auth-> auth.requestMatchers("/public/**").permitAll()
-				.requestMatchers("/courses/**").hasRole("COURSE")
-				.requestMatchers("/student/**").hasRole("STUDENT"))
-		.formLogin(Customizer.withDefaults());
+		httpSecurity
+		.csrf(csrf-> csrf.disable())
+		.sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS) )
+		.authorizeHttpRequests(auth-> auth
+				.requestMatchers("/public/**","/auth/**").permitAll()
+//				.requestMatchers("/courses/**").hasRole("COURSE")
+				.requestMatchers("/student/**").hasRole("STUDENT")
+				.anyRequest().authenticated());
+//		.formLogin(Customizer.withDefaults());
 		
 		return httpSecurity.build();
 	}

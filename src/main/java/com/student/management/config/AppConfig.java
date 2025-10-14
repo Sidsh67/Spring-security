@@ -2,6 +2,8 @@ package com.student.management.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -15,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AppConfig {
 
-	private final PasswordEncoder passwordEncoder;
+//	private final PasswordEncoder passwordEncoder;
 	
 	@Bean
 	public PasswordEncoder passwordEncoder1() {
@@ -23,21 +25,28 @@ public class AppConfig {
 		return new BCryptPasswordEncoder();
 	}
 	
-//	@Bean
-	UserDetailsService userDetailService() {
+	@Bean
+	public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
 		
-		UserDetails user1=User.withUsername("student")
-				.password(passwordEncoder.encode("student"))
-				.roles("STUDENT")
-				.build();
-
-		UserDetails user2=User.withUsername("course")
-				.password(passwordEncoder.encode("course"))
-				.roles("COURSE")
-				.build();
-		
-		return new InMemoryUserDetailsManager(user1,user2);
-		
+		return configuration.getAuthenticationManager();
 	}
+	
+	
+//	@Bean
+//	UserDetailsService userDetailService() {
+//		
+//		UserDetails user1=User.withUsername("student")
+//				.password(passwordEncoder.encode("student"))
+//				.roles("STUDENT")
+//				.build();
+//
+//		UserDetails user2=User.withUsername("course")
+//				.password(passwordEncoder.encode("course"))
+//				.roles("COURSE")
+//				.build();
+//		
+//		return new InMemoryUserDetailsManager(user1,user2);
+//		
+//	}
 	
 }
